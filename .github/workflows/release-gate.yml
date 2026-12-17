@@ -1,0 +1,258 @@
+name: Release Gate
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to verify (optional; default: all manifests)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-gate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-gate:
+    name: Release gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EXPECTED_MODULE: "jalali_shamsi_datepicker"
+      EXPECTED_REPO: ${{ github.repository }}
+      DEFAULT_BRANCH: "main"
+      PYTHONUTF8: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch default branch and tags
+        run: |
+          git fetch --force --tags origin
+          git fetch --force origin "+refs/heads/${DEFAULT_BRANCH}:refs/remotes/origin/${DEFAULT_BRANCH}"
+      - name: Verify release manifests
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+
+          EXPECTED_MODULE = os.environ["EXPECTED_MODULE"]
+          EXPECTED_REPO = os.environ["EXPECTED_REPO"]
+          DEFAULT_BRANCH = os.environ["DEFAULT_BRANCH"]
+          EVENT_NAME = os.environ.get("EVENT_NAME", "")
+          REF_TYPE = os.environ.get("REF_TYPE", "")
+          REF_NAME = os.environ.get("REF_NAME", "")
+          INPUT_TAG = (os.environ.get("INPUT_TAG") or "").strip()
+
+          errors = []
+
+          def git(*args, input_bytes=None):
+              proc = subprocess.run(
+                  ["git", *args],
+                  input=input_bytes,
+                  stdout=subprocess.PIPE,
+                  stderr=subprocess.PIPE,
+              )
+              return proc.returncode, proc.stdout, proc.stderr
+
+          def add_error(message):
+              errors.append(message)
+
+          source_ref = "HEAD" if EVENT_NAME == "pull_request" else "origin/%s" % DEFAULT_BRANCH
+          rc, out, err = git("ls-tree", "-r", "--name-only", source_ref, ".release")
+          if rc != 0:
+              add_error("cannot list .release on %s: %s" % (source_ref, err.decode("utf-8", "replace").strip()))
+              manifest_paths = []
+          else:
+              manifest_paths = [
+                  line for line in out.decode("utf-8").splitlines()
+                  if line.startswith(".release/") and line.endswith(".json") and line.count("/") == 1
+              ]
+
+          target_tag = None
+          if EVENT_NAME == "workflow_dispatch" and INPUT_TAG:
+              target_tag = INPUT_TAG
+          elif EVENT_NAME == "push" and REF_TYPE == "tag":
+              target_tag = REF_NAME
+
+          if target_tag:
+              wanted = ".release/%s.json" % target_tag
+              manifest_paths = [p for p in manifest_paths if p == wanted]
+              if not manifest_paths:
+                  add_error("no approved release manifest %s on %s" % (wanted, source_ref))
+
+          if not manifest_paths and not errors:
+              print("No release manifests to verify.")
+              sys.exit(0)
+
+          for rel_path in sorted(manifest_paths):
+              rc, raw, err = git("show", "%s:%s" % (source_ref, rel_path))
+              if rc != 0:
+                  add_error("%s: cannot read manifest: %s" % (rel_path, err.decode("utf-8", "replace").strip()))
+                  continue
+              try:
+                  data = json.loads(raw.decode("utf-8"))
+              except Exception as exc:
+                  add_error("%s: invalid JSON: %s" % (rel_path, exc))
+                  continue
+              tag = os.path.splitext(os.path.basename(rel_path))[0]
+              if data.get("schema_version") != 1:
+                  add_error("%s: unsupported schema_version" % rel_path)
+              if data.get("module") != EXPECTED_MODULE:
+                  add_error("%s: module %r does not match %r" % (rel_path, data.get("module"), EXPECTED_MODULE))
+              if str(data.get("repo", "")).lower() != EXPECTED_REPO.lower():
+                  add_error("%s: repo %r does not match %r" % (rel_path, data.get("repo"), EXPECTED_REPO))
+              if data.get("default_branch") != DEFAULT_BRANCH:
+                  add_error("%s: default_branch %r does not match %r" % (rel_path, data.get("default_branch"), DEFAULT_BRANCH))
+              if data.get("release_tag") != tag or rel_path != ".release/%s.json" % tag:
+                  add_error("%s: release_tag %r does not match manifest filename/tag %r" % (rel_path, data.get("release_tag"), tag))
+              version = data.get("version")
+              if not isinstance(version, str) or not version:
+                  add_error("%s: missing version" % rel_path)
+              commit = str(data.get("commit", ""))
+              if not re.fullmatch(r"[0-9a-f]{40}", commit):
+                  add_error("%s: commit is not a full 40-character SHA" % rel_path)
+                  continue
+              files_expected = data.get("files")
+              if not isinstance(files_expected, dict) or not files_expected:
+                  add_error("%s: files manifest is empty or invalid" % rel_path)
+                  continue
+              if data.get("file_count") != len(files_expected):
+                  add_error("%s: file_count does not match files manifest" % rel_path)
+              lv = data.get("local_verification") or {}
+              if lv.get("status") != "passed":
+                  add_error("%s: local_verification.status is not passed" % rel_path)
+              if str(lv.get("source", "")).lower() != "local":
+                  add_error("%s: local_verification.source is not Local" % rel_path)
+              if lv.get("clean_source") is not True:
+                  add_error("%s: local_verification.clean_source is not true" % rel_path)
+
+              # Release tag must resolve to the exact approved commit.
+              rc, out, err = git("rev-parse", "-q", "--verify", "refs/tags/%s^{commit}" % tag)
+              if rc != 0:
+                  add_error("%s: release tag %s not found" % (rel_path, tag))
+              else:
+                  tag_commit = out.decode("ascii").strip()
+                  if tag_commit != commit:
+                      add_error("%s: tag %s resolves to %s, approved commit is %s" % (rel_path, tag, tag_commit, commit))
+
+              # The approved commit must be on the default branch.
+              default_ref = "origin/%s" % DEFAULT_BRANCH
+              rc, out, err = git("rev-parse", "-q", "--verify", default_ref)
+              if rc != 0:
+                  add_error("%s: default branch ref %s not found" % (rel_path, default_ref))
+              else:
+                  rc, _, _ = git("merge-base", "--is-ancestor", commit, default_ref)
+                  if rc != 0:
+                      add_error("%s: approved commit %s is not on default branch %s" % (rel_path, commit, DEFAULT_BRANCH))
+
+              # Verify the tagged tree against the source manifest.
+              rc, out, err = git("ls-tree", "-r", "-z", commit)
+              if rc != 0:
+                  add_error("%s: cannot read tree for commit %s" % (rel_path, commit))
+                  continue
+              entries = []
+              tree_errors = []
+              for record in out.split(b"\0"):
+                  if not record:
+                      continue
+                  meta, raw_path = record.split(b"\t", 1)
+                  mode, obj_type, obj_sha = meta.decode("ascii").split(" ")
+                  path = raw_path.decode("utf-8")
+                  if obj_type != "blob" or mode not in ("100644", "100755"):
+                      tree_errors.append("%s: unsupported tree entry %s %s %s" % (rel_path, mode, obj_type, path))
+                      continue
+                  entries.append((path, obj_sha, mode == "100755"))
+              entries.sort(key=lambda item: item[0])
+              sha_input = b"".join(item[1].encode("ascii") + b"\n" for item in entries)
+              rc, batch_out, err = git("cat-file", "--batch", input_bytes=sha_input)
+              if rc != 0:
+                  add_error("%s: git cat-file --batch failed: %s" % (rel_path, err.decode("utf-8", "replace").strip()))
+                  continue
+              actual = {}
+              offset = 0
+              init_text = None
+              for path, _sha, executable in entries:
+                  nl = batch_out.find(b"\n", offset)
+                  if nl < 0:
+                      tree_errors.append("%s: malformed git cat-file output" % rel_path)
+                      break
+                  header = batch_out[offset:nl].decode("ascii")
+                  parts = header.split(" ")
+                  if len(parts) != 3:
+                      tree_errors.append("%s: malformed git cat-file header" % rel_path)
+                      break
+                  size = int(parts[2])
+                  data_bytes = batch_out[nl + 1 : nl + 1 + size]
+                  offset = nl + 1 + size + 1
+                  binary = b"\x00" in data_bytes
+                  normalized = data_bytes if binary else data_bytes.replace(b"\r\n", b"\n")
+                  actual[path] = {
+                      "sha256": hashlib.sha256(normalized).hexdigest(),
+                      "size": len(normalized),
+                      "binary": binary,
+                      "executable": executable,
+                  }
+                  if path == EXPECTED_MODULE + "/__init__.py":
+                      init_text = normalized.decode("utf-8", "replace")
+              errors.extend(tree_errors)
+              missing = sorted(set(files_expected) - set(actual))
+              extra = sorted(set(actual) - set(files_expected))
+              for path in missing:
+                  add_error("%s: missing source file at tagged commit: %s" % (rel_path, path))
+              for path in extra:
+                  if actual[path].get("executable"):
+                      add_error("%s: unexpected executable file at tagged commit: %s" % (rel_path, path))
+                  else:
+                      add_error("%s: unexpected source file at tagged commit: %s" % (rel_path, path))
+              for path in sorted(set(files_expected) & set(actual)):
+                  exp = files_expected[path]
+                  act = actual[path]
+                  if (
+                      not isinstance(exp, dict)
+                      or act["sha256"] != exp.get("sha256")
+                      or act["size"] != exp.get("size")
+                      or act["binary"] != exp.get("binary")
+                  ):
+                      add_error("%s: modified source file at tagged commit: %s" % (rel_path, path))
+                      continue
+                  if bool(act["executable"]) != bool(exp.get("executable")):
+                      if act["executable"]:
+                          add_error("%s: unexpected executable file at tagged commit: %s" % (rel_path, path))
+                      else:
+                          add_error("%s: executable mode mismatch at tagged commit: %s" % (rel_path, path))
+              if init_text is not None:
+                  match = re.search(r"__version__\s*=\s*['\"]([^'\"]+)['\"]", init_text)
+                  if match and isinstance(version, str) and match.group(1) != version:
+                      add_error("%s: app __version__ %s does not match manifest version %s" % (rel_path, match.group(1), version))
+
+          if errors:
+              print("Release gate FAILED:", file=sys.stderr)
+              for item in errors:
+                  print("  ERROR: " + item, file=sys.stderr)
+              sys.exit(1)
+          print("Release gate PASSED for %d manifest(s) on %s" % (len(manifest_paths), source_ref))
+          PY

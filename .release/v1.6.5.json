@@ -1,0 +1,518 @@
+{
+  "schema_version": 1,
+  "module": "jalali_shamsi_datepicker",
+  "repo": "shahrivar88/SmartProcess_ERPNext_Calender",
+  "repo_url": "https://github.com/shahrivar88/SmartProcess_ERPNext_Calender",
+  "default_branch": "main",
+  "release_tag": "v1.6.5",
+  "version": "1.6.5",
+  "commit": "90beb1659960b2d45faa28e37e71989e88f73f74",
+  "local_verification": {
+    "status": "passed",
+    "source": "Local",
+    "verified_at": "2026-12-18T02:30:00Z",
+    "clean_source": true,
+    "method": "git tag source manifest, normalized text EOL and byte-exact binaries"
+  },
+  "file_count": 83,
+  "files": {
+    ".agents/skills/jalali-calendar-invariants/SKILL.md": {
+      "sha256": "73307f9f0f110f89d8c6cbc82f213da44648485199ed4d211df400f3d125ccde",
+      "size": 2381,
+      "binary": false,
+      "executable": false
+    },
+    ".github/dependabot.yml": {
+      "sha256": "193a160ce3cd46dbe6abc88f563a8c1571ebd9a764476ded214e6376baf07f91",
+      "size": 606,
+      "binary": false,
+      "executable": false
+    },
+    ".github/workflows/security.yml": {
+      "sha256": "a72a14845369cbadddce7d172c060921e34f891defd0d1cabcc444ddc10cdb8c",
+      "size": 5776,
+      "binary": false,
+      "executable": false
+    },
+    ".github/workflows/test.yml": {
+      "sha256": "a689f22bc7cc366f66b4727569c5bead2e5ddb9f543222eb159e6ea0ddfe7555",
+      "size": 1835,
+      "binary": false,
+      "executable": false
+    },
+    ".gitignore": {
+      "sha256": "a5515615de237839c4c00193b1fa1bd58d45b781866afe367207d499e1e5c9d9",
+      "size": 146,
+      "binary": false,
+      "executable": false
+    },
+    ".semgrep.yml": {
+      "sha256": "cde864e3f7b8a44292cbcc460d2cdee24487a62104a67b17493dc86092593945",
+      "size": 1575,
+      "binary": false,
+      "executable": false
+    },
+    "AGENTS.md": {
+      "sha256": "89feffb51a3876be1162ed59a7fc64fcf6a6cdc750e36c3af98f6c3c7a913ec2",
+      "size": 3839,
+      "binary": false,
+      "executable": false
+    },
+    "CHANGELOG.md": {
+      "sha256": "dcc6599f0309854699b0444f0fe11365b880de3f9edec40ed46094543d1f6e68",
+      "size": 3907,
+      "binary": false,
+      "executable": false
+    },
+    "CONTRIBUTING.md": {
+      "sha256": "8ce5165db57d3682ae709cde80f2d19bf3b8dc4fccfe0e0444c89d21d407c46d",
+      "size": 1304,
+      "binary": false,
+      "executable": false
+    },
+    "LICENSE": {
+      "sha256": "40da2218cadeb162fead6f0bfdea1f049d11d18d5293b3e37827c06eb77cf5cb",
+      "size": 1066,
+      "binary": false,
+      "executable": false
+    },
+    "MANIFEST.in": {
+      "sha256": "5eee95232acab26618cb70318c7205215035cad7dfe9e6b4fb7d7ddd1a5e0b36",
+      "size": 717,
+      "binary": false,
+      "executable": false
+    },
+    "POPUP_FIX_REPORT.md": {
+      "sha256": "f9087c09523aa1d6c6cfff0c3910bbeb491850598e65afa24771c5f4fd0eb918",
+      "size": 6541,
+      "binary": false,
+      "executable": false
+    },
+    "README.en.md": {
+      "sha256": "5ab55c8a9d304c2b1733b4cf0f977003c48264f287cf6272e8f5fa25707c88a9",
+      "size": 7475,
+      "binary": false,
+      "executable": false
+    },
+    "README.md": {
+      "sha256": "d8be2b612ac817e417671fe05ffb8f3c6573287bfc531daaa8df2e9057c6e307",
+      "size": 10756,
+      "binary": false,
+      "executable": false
+    },
+    "SECURITY.md": {
+      "sha256": "8e55df5fb2a436ffa85a4bec05fd3d7c67487055bb06255f3ad5499f64c8701c",
+      "size": 1771,
+      "binary": false,
+      "executable": false
+    },
+    "SUPPORT.md": {
+      "sha256": "da023ffdd88ea7f860e7b1280624a924c1bdc5e0462d8bfbe3b088569d08c66e",
+      "size": 788,
+      "binary": false,
+      "executable": false
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "sha256": "a25b97db19ee80116821896f9faa79ef9ca9cf8770df191c43d7384bfdc5a326",
+      "size": 3695,
+      "binary": false,
+      "executable": false
+    },
+    "__init__.py": {
+      "sha256": "96f5c1f5c67120691bd4313d8e8fdd9b413155616eb65d165960b295a4a19195",
+      "size": 86,
+      "binary": false,
+      "executable": false
+    },
+    "docs/ARCHITECTURE.md": {
+      "sha256": "e2e1fc791e0c93968f8106aeb1cc581249259ca117f9b06e0930a2c22f4c33c0",
+      "size": 1857,
+      "binary": false,
+      "executable": false
+    },
+    "docs/DATA_INTEGRITY.md": {
+      "sha256": "0a4a7225ca37d54df9aba57033ad161abff4c3dc24db9623b48dde9b204b112d",
+      "size": 1356,
+      "binary": false,
+      "executable": false
+    },
+    "docs/FRAPPE_COMPATIBILITY.md": {
+      "sha256": "36043df1d03f18fe7a5b85e1ecddf9f4432e02c1ad199d10b35747b35a03971f",
+      "size": 1153,
+      "binary": false,
+      "executable": false
+    },
+    "docs/INSTALLATION.md": {
+      "sha256": "2e37f797120bf7edbb93e84916932bcddcfe628abef12e2cfcf0ad8ec86bdd25",
+      "size": 1349,
+      "binary": false,
+      "executable": false
+    },
+    "docs/NAMING_SERIES.md": {
+      "sha256": "a5c9e6bc1ec64597cfd6ad9b5ddf538460515a2eb93baff5c369bbc4311e0cee",
+      "size": 4717,
+      "binary": false,
+      "executable": false
+    },
+    "docs/PRODUCTION_DEPLOYMENT.md": {
+      "sha256": "f57ddb6f739eaee185b568ad2e462e4deb18b9526d659af2a6c91040009a8185",
+      "size": 1272,
+      "binary": false,
+      "executable": false
+    },
+    "docs/RELEASE_NOTES_1.6.3.md": {
+      "sha256": "bc72ce160a5f74f2405163c41b745cee94349b1f2e2c206eda563b672f1e80b0",
+      "size": 2961,
+      "binary": false,
+      "executable": false
+    },
+    "docs/RELEASE_NOTES_1.6.4.md": {
+      "sha256": "f00f098346bda65fcedba39364d47edf06dbe404205bb25df49fdf47a2bc9b67",
+      "size": 2739,
+      "binary": false,
+      "executable": false
+    },
+    "docs/RELEASE_NOTES_1.6.5.md": {
+      "sha256": "a6cb15113fe5c24f5822aa50f88247100927e8325125a461dd1d736f008b6116",
+      "size": 2729,
+      "binary": false,
+      "executable": false
+    },
+    "docs/RELEASE_PROCESS.md": {
+      "sha256": "e89da763a298171ebc2209f8abfd1d1fa5b1e52bb6c35e698dd0740570855380",
+      "size": 1971,
+      "binary": false,
+      "executable": false
+    },
+    "docs/ROLLBACK.md": {
+      "sha256": "f4cad13a80e6c5948e50df127368db1105a31eb6341b7f38cb6f06c9c46c3feb",
+      "size": 754,
+      "binary": false,
+      "executable": false
+    },
+    "docs/TEST_MATRIX.md": {
+      "sha256": "0fd8a0fe26ed9ac9c181bd67097ef0128fe2815213da38062186fb7116727f8a",
+      "size": 1638,
+      "binary": false,
+      "executable": false
+    },
+    "docs/TROUBLESHOOTING.md": {
+      "sha256": "481d3e9eae6a6bb5878a64b2af58a5156dd66ed4bb478e2d15708bec289e3f5e",
+      "size": 1329,
+      "binary": false,
+      "executable": false
+    },
+    "docs/UNINSTALL.md": {
+      "sha256": "7a4598fb84c2755f069d772928f44e2988d82fe52e673310ca6b5ef4edf62f8c",
+      "size": 715,
+      "binary": false,
+      "executable": false
+    },
+    "docs/UPGRADE.md": {
+      "sha256": "44b6061d5a677d2cc342fed7ab1dbe1b3d52ddfcf2b15d666c303a59322961fb",
+      "size": 747,
+      "binary": false,
+      "executable": false
+    },
+    "environments/disposable/README.md": {
+      "sha256": "b301fc56c3158779e6b9e11fba138b28219da1ad8e022338d6615f98d9fba6e5",
+      "size": 1232,
+      "binary": false,
+      "executable": false
+    },
+    "environments/disposable/compose.example.yaml": {
+      "sha256": "bfcd4d9f78ed6ff4c1eff570b7480b9d26b685cf8e6506707356557dde1750a3",
+      "size": 668,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/__init__.py": {
+      "sha256": "96f5c1f5c67120691bd4313d8e8fdd9b413155616eb65d165960b295a4a19195",
+      "size": 86,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/boot.py": {
+      "sha256": "82f076042399645b59edab077669a5680a03e0463ef71f1f131d1f0547c1fd3c",
+      "size": 276,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/config/__init__.py": {
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/fixtures/__init__.py": {
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/fixtures/custom_field.json": {
+      "sha256": "e002d61b2ce1f217bc67b667fbcd41ef06ddf99efe35b81548b38b6d9d87f21e",
+      "size": 1302,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/hooks.py": {
+      "sha256": "79bf7c5310b54fa24bdf5bd47b946b4719c16f718f7ba4ecc79f40b2214242b9",
+      "size": 1630,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/jalali.py": {
+      "sha256": "dd0eb12411f4fb339ef8ccc6a61863ebe7244595e943dbcf1984234e65bdf001",
+      "size": 4149,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/modules.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/naming.py": {
+      "sha256": "707942b59eef9f13513a6cc7344d137c0865190ce253b8d5d2a80d513a0d7bab",
+      "size": 1014,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/patches.txt": {
+      "sha256": "968083d207f86c126c1b96b2760708771458bb42667ad3a63bf636035928122c",
+      "size": 351,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/patches/__init__.py": {
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/patches/remove_date_storage_format.py": {
+      "sha256": "d0a6b36b731a67bc088015604d91b4f185942c0e1c3c5d3149ca4135525b974b",
+      "size": 346,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/public/css/custom.css": {
+      "sha256": "b3049d2fdfabe052413907694328a1b9dd24ae6e9dc104680db8fd2c8faa300f",
+      "size": 12660,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/public/css/persian-datepicker.min.css": {
+      "sha256": "8f1698c33c34c3b4191a2ef65ae717cb9740443d41bbb4ec904e072bac3b68fe",
+      "size": 13264,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/public/js/jalali_controls.js": {
+      "sha256": "4606f7a4eb15ec35f2c77b54e67a17c0085250acf07c09ac455195f54b8c24b5",
+      "size": 28782,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/public/js/jalali_core.js": {
+      "sha256": "75229670a086be3809893974f7910292d0628f00ebaef43f254220a6b0db726a",
+      "size": 10227,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/public/js/jalali_persian_date_adapter.js": {
+      "sha256": "bfa4c0a70956ff90618ad3555dc7cfb2b73877da1fa31d864330527b9ddbb330",
+      "size": 8417,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/public/js/persian-date.min.js": {
+      "sha256": "226495acf6d8de7f3076921ffc4f67ca9e6092d4cf39dbe80426db4506d93661",
+      "size": 36954,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/public/js/persian-datepicker.min.js": {
+      "sha256": "ee28cd35e587385dfd812fe7fdb11903c77c202f0252e94385fc3936e08a2e87",
+      "size": 55253,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/templates/__init__.py": {
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/templates/includes/__init__.py": {
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/templates/pages/__init__.py": {
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/tests/browser/engine.spec.js": {
+      "sha256": "1d5be4fec75c09b995d45fc133531d500fafbcc6ba6800cc8f35de395f817ad4",
+      "size": 13123,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/tests/browser/popup.spec.js": {
+      "sha256": "b077551b2c29bd97993202dd94e9164306f6c25a292921f966c9a27245122962",
+      "size": 23569,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/tests/browser/stored_value_layout.spec.js": {
+      "sha256": "7e69a23bfae1dd92ebf2639a83646e945aa3bc90132d833af07263e73393f0aa",
+      "size": 14605,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/tests/jalali_controls.test.js": {
+      "sha256": "eec49aa3214a3b8f228312a3b2cf3333ecc00f3b6a7495443ffe3672097659fb",
+      "size": 16215,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/tests/jalali_core.test.js": {
+      "sha256": "566851c03761e9d068f81960f0a9903378231535bbe93a4317bbb65274e133f3",
+      "size": 11726,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/tests/jalali_engine.test.js": {
+      "sha256": "57287bdad27a3d71972d78fa52937124d59cd561849f4f8115cf93d632067876",
+      "size": 7160,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/tests/jalali_isolation.test.js": {
+      "sha256": "575f78f8318110266c8fbf8d2c713dcee70598f428b936708cff6ac777886e4e",
+      "size": 9149,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/tests/jalali_leap.test.js": {
+      "sha256": "cddba946e469c15e932d2daf8b31a7babb48435e25e0fb640d6e821d6fb0ce3d",
+      "size": 3004,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/tests/jalali_naming.test.js": {
+      "sha256": "a6e0df792103e7cf0a3786107817fbf6a126ecd80e203e6cdd25ac528246723e",
+      "size": 2112,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/tests/jalali_week_dst.test.js": {
+      "sha256": "b26a4b78391879c31309be4fa6c742b84b6b1db928a2eae8228f809ce1f06f6b",
+      "size": 3903,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/tests/metadata.test.js": {
+      "sha256": "5efe1724d282815b62171538c73b5f3212c8df98748a14dfd6987853a7fc4b05",
+      "size": 8842,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/tests/test_jalali.py": {
+      "sha256": "8a5ade934f9c4bc577644a6bd4c83ea7ae4d896a75c0cb20173320c7bac1533f",
+      "size": 2319,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/tests/test_naming.py": {
+      "sha256": "64532ea14c059311c1e2385978bf8a990882017ce9375bfced065b5cdc3066ed",
+      "size": 5386,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/tests/uninstall.test.js": {
+      "sha256": "e07822ef0b6a9700767f41a20c0a2ddaf48fda108eba9d0d1d3f9aa48a784f99",
+      "size": 3704,
+      "binary": false,
+      "executable": false
+    },
+    "jalali_shamsi_datepicker/uninstall.py": {
+      "sha256": "38841a2320c910dd4c6702052d5ec21803bb898430a3fa1314e8af338d96e571",
+      "size": 1184,
+      "binary": false,
+      "executable": false
+    },
+    "package-lock.json": {
+      "sha256": "4796c8967bf9714d54d8d60d64cbfa4216b4a0cd9d67a61094f5fa5229a6ffd5",
+      "size": 2615,
+      "binary": false,
+      "executable": false
+    },
+    "package.json": {
+      "sha256": "7b0f4eb07348dd57cd76a65f10b978cdba9e0e8e25ca4dce147e3662a1dc4aeb",
+      "size": 1193,
+      "binary": false,
+      "executable": false
+    },
+    "playwright.config.js": {
+      "sha256": "735c3e7cd1e6f0af83710597152cff5dbe6bd00c0fc08cb3eb783af1148ad28f",
+      "size": 502,
+      "binary": false,
+      "executable": false
+    },
+    "pyproject.toml": {
+      "sha256": "23dc8dc2de1053eaffa1b696995a0ded6fafca3644c28105b3d88d4f7ec4f5dc",
+      "size": 787,
+      "binary": false,
+      "executable": false
+    },
+    "requirements.txt": {
+      "sha256": "a5b4dfec98a79331b92bd57cd079203df4ea81f6a8b8f029997a13fab5847659",
+      "size": 157,
+      "binary": false,
+      "executable": false
+    },
+    "scripts/check_docs.js": {
+      "sha256": "ffe06428573ff7d2b2b6f0c109aebfe354537a4a12845d8b398e4c6932841ecb",
+      "size": 1971,
+      "binary": false,
+      "executable": false
+    },
+    "scripts/jalali_naming_concurrent.py": {
+      "sha256": "c5ae7e9fa0a31f9c1a9313e59a25b18ba9992bae3c88e48669fbb87b37a2f80f",
+      "size": 2432,
+      "binary": false,
+      "executable": false
+    },
+    "scripts/jalali_naming_integration.py": {
+      "sha256": "3ea5f040c303e01dd0bdd9a2fe66dda10d46d055f9f16b59b7b742b6393a5637",
+      "size": 4574,
+      "binary": false,
+      "executable": false
+    },
+    "scripts/verify_release_package.py": {
+      "sha256": "c183551bb3cded4836c0752e394efa22ce3aa5e4a3484f73e0ad3bbc14521c71",
+      "size": 3101,
+      "binary": false,
+      "executable": false
+    },
+    "setup.py": {
+      "sha256": "e52746a3733c0d99493d07cbefae256cb7fb8f0399ada0c212c1a7b10f00fd78",
+      "size": 721,
+      "binary": false,
+      "executable": false
+    }
+  }
+}
