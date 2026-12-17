@@ -105,8 +105,7 @@ jobs:
                   add_error("no approved release manifest %s on %s" % (wanted, source_ref))
 
           if not manifest_paths and not errors:
-              print("No release manifests to verify.")
-              sys.exit(0)
+              add_error("no approved release manifest found on %s" % source_ref)
 
           for rel_path in sorted(manifest_paths):
               rc, raw, err = git("show", "%s:%s" % (source_ref, rel_path))
